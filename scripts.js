@@ -1185,65 +1185,215 @@ function weatherCondition(code) {
 
 // ===== 서버에서 날씨 데이터 가져오기 =====
 
+// ===== 여행지 좌표 =====
+
+const weatherCoordinates = {
+    danang: [16.0544, 108.2022],
+    bangkok: [13.7563, 100.5018],
+    tokyo: [35.6762, 139.6503],
+    seoul: [37.5665, 126.9780],
+    paris: [48.8566, 2.3522],
+    rome: [41.9028, 12.4964],
+    london: [51.5074, -0.1278],
+    newyork: [40.7128, -74.0060],
+    sydney: [-33.8688, 151.2093],
+    dubai: [25.2048, 55.2708],
+    ulaanbaatar: [47.8864, 106.9057],
+    phuket: [7.8804, 98.3923],
+    shanghai: [31.2304, 121.4737],
+    hongkong: [22.3193, 114.1694]
+};
+
+// ===== 브라우저 날씨 캐시 =====
+
+const browserWeatherCache = new Map();
+
+// ===== 날씨 데이터 확인 =====
+
+function isValidWeather(data) {
+    return data &&
+        data.current &&
+        data.daily &&
+        Array.isArray(data.daily.time) &&
+        Array.isArray(data.daily.weather_code) &&
+        Array.isArray(data.daily.temperature_2m_min) &&
+        Array.isArray(data.daily.temperature_2m_max);
+}
+
+// ===== Open-Meteo 직접 연결 =====
+
+async function fetchDirectWeather(place) {
+
+    const coordinates = weatherCoordinates[place.image];
+
+    if (!coordinates) {
+        throw new Error("City coordinates not found");
+    }
+
+    const [latitude, longitude] = coordinates;
+
+    const params = new URLSearchParams({
+
+        latitude: latitude,
+        longitude: longitude,
+
+        current: [
+            "temperature_2m",
+            "relative_humidity_2m",
+            "apparent_temperature",
+            "weather_code",
+            "wind_speed_10m"
+        ].join(","),
+
+        daily: [
+            "weather_code",
+            "temperature_2m_max",
+            "temperature_2m_min"
+        ].join(","),
+
+        timezone: "auto",
+        forecast_days: "7",
+        temperature_unit: "celsius",
+        wind_speed_unit: "kmh"
+    });
+
+    const url =
+        "https://api.open-meteo.com/v1/forecast?" +
+        params.toString();
+
+    const response = await fetch(url, {
+        signal: AbortSignal.timeout(10000)
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            `Open-Meteo error: ${response.status}`
+        );
+    }
+
+    const data = await response.json();
+
+    if (!isValidWeather(data)) {
+        throw new Error("Invalid weather data");
+    }
+
+    return {
+        success: true,
+        city: place.image,
+        timezone: data.timezone,
+        current: data.current,
+        daily: data.daily
+    };
+}
+
+// ===== 서버 및 브라우저 날씨 API =====
+
 async function loadWeather(place) {
 
     const request = ++weatherRequest;
 
     weatherData = null;
-
     weatherState = "loading";
 
     renderWeather();
 
     try {
 
-        const response = await fetch(
-            `/api/weather/${place.image}`
-        );
+        let data;
 
-        if (!response.ok) {
+        const cached =
+            browserWeatherCache.get(place.image);
 
-            throw new Error("Weather API error");
-        }
-
-        const data = await response.json();
+        // 10분 동안 저장된 날씨 데이터 사용
 
         if (
-            !data.success ||
-            !data.current ||
-            !data.daily ||
-            !Array.isArray(data.daily.time)
+            cached &&
+            Date.now() - cached.savedAt < 600000
         ) {
 
-            throw new Error("Invalid weather data");
+            data = cached.data;
+
+        } else {
+
+            try {
+
+                // 서버 API 우선 사용
+
+                const response = await fetch(
+                    `/api/weather/${place.image}`,
+                    {
+                        signal: AbortSignal.timeout(15000)
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        `Server API error: ${response.status}`
+                    );
+                }
+
+                data = await response.json();
+
+                if (
+                    !data.success ||
+                    !isValidWeather(data)
+                ) {
+                    throw new Error("Invalid server weather data");
+                }
+
+                console.log("Weather source: Server API");
+
+            } catch (serverError) {
+
+                // 다른 여행지를 선택한 경우 중단
+
+                if (
+                    request !== weatherRequest ||
+                    selectedPlace !== place
+                ) {
+                    return;
+                }
+
+                // 서버 오류 시 브라우저에서 직접 요청
+
+                console.warn(
+                    "Server weather API failed. Using fallback.",
+                    serverError
+                );
+
+                data = await fetchDirectWeather(place);
+
+                console.log(
+                    "Weather source: Direct Open-Meteo API"
+                );
+            }
+
+            browserWeatherCache.set(place.image, {
+                savedAt: Date.now(),
+                data: data
+            });
         }
 
-        // 다른 여행지를 선택한 경우
+        // 다른 여행지를 선택한 경우 중단
 
         if (
             request !== weatherRequest ||
             selectedPlace !== place
         ) {
-
             return;
         }
 
         weatherData = data;
-
         weatherState = "success";
 
     } catch (error) {
 
-        console.error(
-            "Weather API error:",
-            error
-        );
+        console.error("Weather API error:", error);
 
         if (
             request !== weatherRequest ||
             selectedPlace !== place
         ) {
-
             return;
         }
 
