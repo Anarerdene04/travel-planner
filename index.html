@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h1>✈ Travel Planner</h1>
+
+        <ul>
+            <li>
+                <a href="index.html" data-i18n="home">Home</a>
+            </li>
+
+            <li>
+                <a href="planner.html" data-i18n="planner">My Planner</a>
+            </li>
+
+            <li>
+                <a href="budget.html" data-i18n="budget">Budget</a>
+            </li>
+
+            <li>
+                <a href="packing.html" data-i18n="packing">Packing List</a>
+            </li>
+
+            <li>
+                <a href="#destinations" id="favoritesLink">
+                    ♡ <span data-i18n="favorites">Favorites</span>
+                    (<span id="favoriteCount">0</span>)
+                </a>
+            </li>
+        </ul>
+
+        <select id="languageSelect">
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="mn">🇲🇳 Монгол</option>
+        </select>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <h2 data-i18n="heroTitle">
+            나만의 여행을 계획해 보세요
+        </h2>
+
+        <p data-i18n="heroText">
+            여행지를 찾고 일정과 예산을 관리하세요.
+        </p>
+
+        <a href="planner.html" class="btn"
+           data-i18n="start">여행 계획 시작</a>
+
+    </section>
+
+    <section class="search-section">
+
+        <h2 data-i18n="searchTitle">여행지 검색</h2>
+
+        <div class="search-box">
+
+            <input type="text" id="searchInput"
+                   placeholder="국가 또는 도시를 입력하세요">
+
+            <button id="searchBtn" data-i18n="search">
+                검색
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="destinations" id="destinations">
+
+        <h2 id="destinationTitle" data-i18n="recommended">
+            추천 여행지
+        </h2>
+
+        <div class="destination-filters">
+
+            <button id="allBtn" class="filter-btn active"
+                    data-i18n="all">
+                전체 여행지
+            </button>
+
+            <button id="favoritesBtn" class="filter-btn"
+                    data-i18n="favorites">
+                즐겨찾기
+            </button>
+
+        </div>
+
+        <div id="destinationList"
+             class="card-container"></div>
+
+        <p id="noResults" hidden>
+            검색 결과가 없습니다.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- 여행지 상세 정보 -->
+
+<dialog id="destinationModal" class="destination-modal">
+
+    <button id="closeModal" class="modal-close"
+            aria-label="Close">×</button>
+
+    <img id="modalImage" class="modal-image" alt="">
+
+    <div class="modal-content">
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDescription"></p>
+
+        <div class="detail-section">
+
+            <h3>
+                📍 <span data-i18n="attractions">
+                    추천 관광지
+                </span>
+            </h3>
+
+            <p id="modalAttractions"></p>
+
+        </div>
+
+        <div class="detail-section">
+
+            <h3>
+                ☀️ <span data-i18n="season">
+                    추천 여행 시기
+                </span>
+            </h3>
+
+            <p id="modalSeason"></p>
+
+        </div>
+
+        <div class="detail-section">
+
+            <h3>
+                💡 <span data-i18n="tips">
+                    여행 팁
+                </span>
+            </h3>
+
+            <p id="modalTips"></p>
+
+        </div>
+
+        <!-- 날씨 정보 -->
+
+        <section class="weather-box">
+
+            <h3>
+                🌤️ <span id="weatherTitle">현재 날씨</span>
+            </h3>
+
+            <div id="weatherContent" aria-live="polite">
+                날씨를 불러오는 중...
+            </div>
+
+            <a href="https://open-meteo.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="weather-source">
+                Weather data by Open-Meteo
+            </a>
+
+        </section>
+
+        <!-- 즐겨찾기 -->
+
+        <button id="modalFavoriteBtn"></button>
+
+        <!-- 여행 계획 자동 입력 -->
+
+        <a href="planner.html"
+           class="modal-plan-btn"
+           data-i18n="start">
+
+            여행 계획 시작
+
+        </a>
+
+    </div>
+
+</dialog>
+
+<footer>
+    <p>© 2026 Travel Planner</p>
+</footer>
+
+<script src="scripts.js"></script>
+
+</body>
+</html>
