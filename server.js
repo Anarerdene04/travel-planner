@@ -214,8 +214,15 @@ app.get("/api/weather/:city", async (req, res) => {
         });
 
         if (!response.ok) {
-            throw new Error("Weather API request failed");
-        }
+    const errorBody = await response.text();
+
+    console.error("Open-Meteo HTTP status:", response.status);
+    console.error("Open-Meteo response:", errorBody);
+
+    throw new Error(
+        `Weather API request failed: ${response.status}`
+    );
+}
 
         const data = await response.json();
 
