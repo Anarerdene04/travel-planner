@@ -1571,3 +1571,375 @@ body:has(.destination-modal[open]) {
         grid-template-columns: repeat(7, 85px);
     }
 }
+
+/* ===== LOGIN PAGE ===== */
+
+.login-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    border-top: 5px solid #39bdb8;
+    box-shadow: 0 10px 35px #a87c6920;
+    text-align: center;
+}
+
+.login-icon {
+    font-size: 45px;
+    color: #ff7866;
+    margin-bottom: 15px;
+}
+
+.login-card h2 {
+    font-size: 32px;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.login-card > p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+#loginForm label {
+    font-weight: 700;
+    color: var(--dark);
+}
+
+#loginForm input {
+    width: 100%;
+    padding: 15px 16px;
+    border: 2px solid #f1e5dd;
+    border-radius: 12px;
+    background: #fffdfb;
+    font-size: 15px;
+    color: var(--dark);
+    outline: none;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+#loginForm input:focus {
+    border-color: #39bdb8;
+}
+
+#loginButton {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        #ff7866,
+        #ffab85
+    );
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#loginButton:hover {
+    background: #f36b59;
+    transform: translateY(-2px);
+}
+
+#loginButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#loginMessage {
+    min-height: 22px;
+    margin: 20px 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.login-back {
+    display: inline-block;
+    margin-top: 15px;
+    color: #279e99;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-back:hover {
+    text-decoration: underline;
+}
+
+/* ===== LOGIN MOBILE ===== */
+
+@media (max-width: 600px) {
+
+    .login-page {
+        padding: 35px 15px;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .login-card h2 {
+        font-size: 26px;
+    }
+}
+
+/* ===== ADMIN DASHBOARD ===== */
+
+.admin-page {
+    max-width: 1200px;
+    min-height: 75vh;
+    margin: 0 auto;
+    padding: 50px 24px;
+}
+
+/* ===== ADMIN HEADER ===== */
+
+.admin-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.admin-heading h1 {
+    font-size: 32px;
+    color: #493e38;
+    margin-bottom: 10px;
+}
+
+#adminWelcome {
+    color: #87756a;
+    font-size: 16px;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+
+.admin-logout {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #ff7866;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-logout:hover {
+    background: #f36b59;
+    transform: translateY(-2px);
+}
+
+.admin-logout:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== STATISTICS CARDS ===== */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 20px;
+    border-top: 4px solid #39bdb8;
+    box-shadow: 0 8px 25px #a87c6915;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #a87c6925;
+}
+
+.admin-stat-card:nth-child(2) {
+    border-top-color: #ff7866;
+}
+
+.admin-stat-card:nth-child(3) {
+    border-top-color: #ffb86c;
+}
+
+.admin-stat-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.admin-stat-card h3 {
+    color: #87756a;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.admin-stat-card strong {
+    display: block;
+    font-size: 30px;
+    color: #279e99;
+    overflow-wrap: anywhere;
+}
+
+/* ===== ADMIN SECTION ===== */
+
+.admin-section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #a87c6915;
+}
+
+.admin-section h2 {
+    color: #493e38;
+    font-size: 23px;
+    margin-bottom: 24px;
+}
+
+/* ===== ADMIN TABLE ===== */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+}
+
+.admin-table thead {
+    background: #e4f5f0;
+}
+
+.admin-table th {
+    padding: 16px 20px;
+    color: #367d73;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 16px 20px;
+    color: #493e38;
+    border-bottom: 1px solid #f1e5dd;
+}
+
+.admin-table tbody tr:nth-child(even) {
+    background: #fffaf6;
+}
+
+.admin-table tbody tr:hover {
+    background: #fff0e7;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== USER ROLE BADGES ===== */
+
+.role-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.role-admin {
+    background: #ffe4dc;
+    color: #d85b48;
+}
+
+.role-user {
+    background: #e4f5f0;
+    color: #279e99;
+}
+
+/* ===== ADMIN MESSAGE ===== */
+
+#adminMessage {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* ===== ADMIN RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+    .admin-page {
+        padding: 30px 15px;
+    }
+
+    .admin-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-heading h1 {
+        font-size: 26px;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .admin-stat-card {
+        padding: 24px 15px;
+    }
+
+    .admin-section {
+        padding: 20px 15px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .admin-logout {
+        width: 100%;
+    }
+}

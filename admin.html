@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Travel Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav>
+
+        <h1>✈ Travel Planner</h1>
+
+        <ul>
+            <li>
+                <a href="index.html" data-i18n="home">
+                    홈
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin" data-i18n="dashboard">
+                    관리자 페이지
+                </a>
+            </li>
+        </ul>
+
+        <select id="languageSelect">
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="mn">🇲🇳 Монгол</option>
+        </select>
+
+    </nav>
+</header>
+
+<main class="admin-page">
+
+    <!-- 관리자 페이지 제목 -->
+
+    <section class="admin-heading">
+
+        <div>
+            <h1 data-i18n="adminTitle">
+                관리자 대시보드
+            </h1>
+
+            <p id="adminWelcome"></p>
+        </div>
+
+        <button id="logoutButton"
+                class="admin-logout"
+                data-i18n="logout">
+            로그아웃
+        </button>
+
+    </section>
+
+
+    <!-- 서버 및 데이터 현황 -->
+
+    <section class="admin-stats">
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-icon">🟢</div>
+
+            <h3 data-i18n="serverStatus">
+                서버 상태
+            </h3>
+
+            <strong id="serverStatus">--</strong>
+
+        </div>
+
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-icon">👥</div>
+
+            <h3 data-i18n="totalUsers">
+                전체 사용자
+            </h3>
+
+            <strong id="userCount">0</strong>
+
+        </div>
+
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-icon">🌍</div>
+
+            <h3 data-i18n="totalDestinations">
+                전체 여행지
+            </h3>
+
+            <strong id="destinationCount">0</strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- 사용자 정보 -->
+
+    <section class="admin-section">
+
+        <h2 data-i18n="userManagement">
+            사용자 정보
+        </h2>
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th data-i18n="number">번호</th>
+                        <th data-i18n="username">아이디</th>
+                        <th data-i18n="role">권한</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- 여행지 정보 -->
+
+    <section class="admin-section">
+
+        <h2 data-i18n="destinationManagement">
+            여행지 정보
+        </h2>
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th data-i18n="number">번호</th>
+                        <th data-i18n="city">도시</th>
+                        <th data-i18n="country">국가</th>
+                    </tr>
+                </thead>
+
+                <tbody id="destinationTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <p id="adminMessage" role="status"></p>
+
+</main>
+
+<footer>
+    <p>© 2026 Travel Planner</p>
+</footer>
+
+<script src="admin.js"></script>
+
+</body>
+</html>
